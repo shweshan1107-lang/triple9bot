@@ -19,10 +19,10 @@ from telegram.ext import (
 load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
-GAME_LINK = "https://ngwe99.com/"
-TELEGRAM_LINK = "https://t.me/Ngwe99VIP"
-LINE_LINK = "https://line.me/R/ti/p/@ngwe?from=page&searchId=ngwe"
-FACEBOOK_LINK = "https://www.facebook.com/Ngwe99"
+GAME_LINK = "https://shwemynmar.com/login"
+TELEGRAM_LINK = "https://t.me/shwemyanmar99"
+LINE_LINK = "https://line.me/R/ti/p/@shwemyanmmar?from=page&searchId=shwemyanmmar"
+FACEBOOK_LINK = "https://www.facebook.com/profile.php?id=61566843749388"
 
 BONUS_TEXT = """Bonus Time!
 
@@ -35,7 +35,7 @@ CONTACT_TEXT = """⏱️ 24 နာရီအချိန်မရွေးဝန�
 အသေးစိတ် သိရှိလိုပါက ☎️Line / ☎️Telegram တိုမှာ 
 ဆက်သွယ်မေးမြန်းနိုင်တယ်နော်။
 
-💌 Ngwe99
+💌 Shwe Myanmar
 ✅ အလျော်အစားမှန်ကန်ပြီး ဆာဗာထိန်းချုပ်မှုလုံးဝမရှိ ၊ ငွေကြေးအာမခံချက် ၁၀၀% အပြည့် 
    ထိုင်းနိုင်ငံ နံပါတ် ၁ တိုက်ရိုက်ဂိမ်းဝက်ဆိုက်ကြီး
    
@@ -133,9 +133,7 @@ def main_menu_keyboard():
         [
             InlineKeyboardButton("💬 Telegram", url=TELEGRAM_LINK),
             InlineKeyboardButton("LINE", url=LINE_LINK),
-        ],
-        [
-            InlineKeyboardButton("FACEBOOK", url=FACEBOOK_LINK),
+            InlineKeyboardButton("Facebook", url=FACEBOOK_LINK),
         ],
     ])
 
@@ -158,6 +156,7 @@ def contact_keyboard():
         [
             InlineKeyboardButton("💬 Telegram", url=TELEGRAM_LINK),
             InlineKeyboardButton("LINE", url=LINE_LINK),
+            InlineKeyboardButton("Facebook", url=FACEBOOK_LINK),
         ],
         [InlineKeyboardButton("🏠 Home", callback_data="home")]
     ])
@@ -261,7 +260,7 @@ async def edit_provider_card(query, provider_key, index):
 
 
 async def send_home_menu(message, first_name):
-    with open("contact3.mp4", "rb") as video:
+    with open("contact4.mp4", "rb") as video:
         await message.reply_video(
             video=video,
             caption=f"""👋 မင်္ဂလာပါ {first_name}!
@@ -383,13 +382,17 @@ async def text_menu_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await send_home_menu(update.message, first_name)
 
     elif text == "☎️ အက်မင်အားဆက်သွယ်မယ်":
-        with open("contact1.mp4", "rb") as video:
-            await update.message.reply_video(
-                video=video,
+        with open("contact5.jpg", "rb") as photo:
+            await update.message.reply_photo(
+                photo=photo,
                 caption=CONTACT_TEXT,
                 reply_markup=contact_keyboard()
             )
-
+        
+        await update.message.reply_text(
+        "အောက်က menu ကိုရွေးပါ။",
+        reply_markup=bottom_menu_keyboard()
+        )
 
 def main():
     if not BOT_TOKEN:
